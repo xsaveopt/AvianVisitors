@@ -2,21 +2,23 @@ ARG UV_VERSION=0.11.19
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 
-FROM --platform=$BUILDPLATFORM golang:1.27.3-trixie AS caddy
+FROM --platform=$BUILDPLATFORM golang:1.27.5-trixie AS caddy
 
 ARG BUILDARCH
 ARG TARGETARCH
-ARG CADDY_VERSION=v2.11.4
+ARG CADDY_VERSION=v2.11.9
 ARG XCADDY_VERSION=v0.4.7
-ARG GRPC_VERSION=v1.84.0
-ARG XTEXT_VERSION=v0.43.0
-ARG XNET_VERSION=v0.61.0
+ARG GRPC_VERSION=v1.86.0
+ARG XTEXT_VERSION=v0.45.0
+ARG XNET_VERSION=v0.65.0
+ARG COMPRESS_VERSION=v1.20.5
 ENV CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH}
 
 RUN GOARCH="${BUILDARCH}" go install "github.com/caddyserver/xcaddy/cmd/xcaddy@${XCADDY_VERSION}" \
  && xcaddy build "${CADDY_VERSION}" --output /out/caddy \
       --with "google.golang.org/grpc@${GRPC_VERSION}" \
       --with "golang.org/x/text@${XTEXT_VERSION}" \
+      --with "github.com/klauspost/compress@${COMPRESS_VERSION}" \
       --replace "golang.org/x/net=golang.org/x/net@${XNET_VERSION}"
 
 FROM debian:trixie-slim AS builder
@@ -84,7 +86,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
  && rm -f /tmp/sury-keyring.deb \
  && echo "deb [signed-by=/usr/share/keyrings/deb.sury.org-php.gpg] https://packages.sury.org/php/ trixie main" > /etc/apt/sources.list.d/sury-php.list \
  && echo "icecast2 icecast2/icecast-setup boolean false" | debconf-set-selections \
- && apt-get update && apt-get install -y --no-install-recommends \
+ && apt-get update && apt-get upgrade -y \
+ && apt-get install -y --no-install-recommends \
       supervisor \
       sqlite3 php8.5-sqlite3 php8.5-fpm php8.5-curl php8.5-xml php8.5-zip php8.5-mbstring php8.5-cli \
       sox libsox-fmt-mp3 alsa-utils ffmpeg icecast2 \
