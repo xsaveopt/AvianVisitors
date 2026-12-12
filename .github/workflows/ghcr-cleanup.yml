@@ -13,7 +13,7 @@ jobs:
   prune-untagged:
     runs-on: ubuntu-latest
     steps:
-      - uses: dataaxiom/ghcr-cleanup-action@v1.2.2
+      - uses: dataaxiom/ghcr-cleanup-action@v1.3.0
         continue-on-error: true
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
