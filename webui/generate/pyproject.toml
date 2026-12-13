@@ -2,13 +2,13 @@
 name = "avianvisitors-generation"
 version = "0.0.0"
 description = "Creative-Commons bird photo fetch + BiRefNet cutout pipeline for the AvianVisitors collage."
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
-    "pillow>=12.3.0",
+    "pillow>=13.0.0",
     "pillow-avif-plugin>=1.6.0",
-    "rembg>=2.0.78",
-    "onnxruntime>=1.28.0",
-    "numpy>=2.5.2",
+    "rembg>=2.0.92",
+    "onnxruntime>=1.32.0",
+    "numpy>=2.5.5",
 ]
 
 [dependency-groups]
@@ -21,7 +21,7 @@ package = false
 
 [tool.ruff]
 line-length = 160
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
