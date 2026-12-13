@@ -1,4 +1,4 @@
-ARG UV_VERSION=0.11.19
+ARG UV_VERSION=0.13.15
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 
@@ -54,7 +54,7 @@ RUN set -eux; \
     uv pip install --no-cache --python "${UV_PROJECT_ENVIRONMENT}/bin/python3" "/tmp/${WHL}"; \
     rm -f "/tmp/${WHL}"
 
-FROM node:26-bookworm-slim AS webui
+FROM node:26-trixie-slim AS webui
 
 WORKDIR /build
 COPY webui/package.json webui/pnpm-lock.yaml ./
